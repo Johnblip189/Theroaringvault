@@ -176,13 +176,29 @@ for(const s of ['All',...new Set(LIST.map(a=>a.set))]){
  document.querySelectorAll('#grid article').forEach((art,i)=>{const b=document.createElement('button');b.className='open';b.textContent='Comments';b.onclick=()=>open(LIST[i]);art.querySelector('.info').append(b)});
 })();
 
-// free commission queue, filled from queue.js
+// free commission queue, filled from queue.js and grouped by week (Monday to Sunday)
 (()=>{const c=window.COMMISSIONS;if(!c)return;const box=document.getElementById('queue');
  const el=(tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e};
  box.append(el('h2','Free commissions: '+(c.open?'OPEN':'CLOSED')));
  if(c.open&&c.how)box.append(el('p',c.how));
- if(c.queue.length){const ol=document.createElement('ol');for(const q of c.queue)ol.append(el('li',q.who+': '+q.what+' ('+q.status+')'));box.append(ol)}
- else box.append(el('p','The queue is empty.','dim'));
+ const per=c.perWeek||3;
+ const monday=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7);
+ const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+ const short=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ const now=monday(new Date()),next=plus(now,7),weeks=new Map([[+now,[]],[+next,[]]]),late=[],undated=[];
+ for(const q of c.queue){const m=/^(\d{4})-(\d\d?)-(\d\d?)$/.exec(q.date||'');
+  if(!m){undated.push(q);continue}
+  const w=+monday(new Date(+m[1],m[2]-1,+m[3]));
+  if(w<+now){if(q.status!=='Done')late.push(q);continue}
+  if(!weeks.has(w))weeks.set(w,[]);weeks.get(w).push(q)}
+ const group=(title,items,slots)=>{box.append(el('h3',title));const ol=document.createElement('ol');
+  for(const q of items)ol.append(el('li',q.who+': '+q.what+' ('+(q.status||'Waiting')+')'));
+  for(let i=items.length;i<slots;i++)ol.append(el('li',c.open?'Open spot':'Empty','dim'));box.append(ol)};
+ if(late.length)group('Carried over',late,0);
+ for(const [w,items] of [...weeks].sort((x,y)=>x[0]-y[0])){const d=new Date(w);
+  const name=w===+now?'This week':w===+next?'Next week':'Week of '+short(d);
+  group(name+' ('+short(d)+' to '+short(plus(d,6))+'): '+items.length+' of '+per+' taken',items,per)}
+ if(undated.length)group('No date yet',undated,0);
  box.hidden=false})();
 
 // animated portal background: layers of drifting specks, far layers small and slow
