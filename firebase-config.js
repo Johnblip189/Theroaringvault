@@ -1,4 +1,8 @@
-// Paste your Firebase web config in place of null, for example:
-// window.FIREBASE_CONFIG = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };
-// Comments stay switched off while this is null.
-window.FIREBASE_CONFIG = null;
+// Firebase web config for The Roaring Vault. These values are meant to be public;
+// the Firestore rules are what protect the comments.
+window.FIREBASE_CONFIG = {
+  apiKey: "AIzaSyByNRKlD1jydLtTyp32cIOk7uYdmEfCU2w",
+  authDomain: "roaringcom-20fbf.firebaseapp.com",
+  projectId: "roaringcom-20fbf",
+  appId: "1:707938304181:web:993082de210bbedeff3efc"
+};
