@@ -43,6 +43,7 @@ code{background:var(--bg);padding:1px 5px;overflow-wrap:anywhere}
 #queue{max-width:1040px;margin:28px auto 0;background:var(--card);border:2px solid var(--line);padding:14px}
 #queue ol li{padding:4px 0;overflow-wrap:anywhere}
 .view{width:100%;height:min(420px,60vh);display:block;object-fit:contain;touch-action:none;cursor:grab;margin-top:10px}
+a.get{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--hot);padding:6px 14px;margin-top:8px}
 </style></head><body>
 <canvas id="portal" aria-hidden="true"></canvas>
 <header><h1>The Roaring<br>Vault</h1>
@@ -60,9 +61,10 @@ code{background:var(--bg);padding:1px 5px;overflow-wrap:anywhere}
 <script src="queue.js"></script>
 <script>
 const LIST=[
-{id:'golden',name:'Golden Freddy',set:'Characters',from:"From the game Five Nights at Freddy's",hand:true,about:'Model by RoaringKnight77. Character by Scott Cawthon.',does:[]},
-{id:'jd',name:'JD Yourself',set:'Characters',from:'Based off the Roblox John Doe legend',hand:true,about:'Model by RoaringKnight77, worn over your own skin.',does:['Pose','Color variants','Chase theme','Lyrics','Player highlight']},
-{id:'varan',label:'Made by Cosbydaf & Toho',name:'Not-Varan',set:'NES Line',from:'Based off the NES Godzilla Creepypasta by Cosbydaf',about:'2D fan avatar made from the game art. Godzilla and Varan belong to Toho.',does:['Two forms','Roar','Robot voice']}];
+{id:'golden',download:'Golden_Freddy.zip',name:'Golden Freddy',set:'Characters',from:"From the game Five Nights at Freddy's",hand:true,about:'Model by RoaringKnight77. Character by Scott Cawthon.',does:[]},
+{id:'jd',download:'JD_Yourself.zip',name:'JD Yourself',set:'Characters',from:'Based off the Roblox John Doe legend',hand:true,about:'Model by RoaringKnight77, worn over your own skin.',does:['Pose','Color variants','Chase theme','Lyrics','Player highlight']},
+{id:'varan',download:'Not_Varan.zip',label:'Made by Cosbydaf & Toho',name:'Not-Varan',set:'NES Line',from:'Based off the NES Godzilla Creepypasta by Cosbydaf',about:'2D fan avatar made from the game art. Godzilla and Varan belong to Toho.',does:['Two forms','Roar','Robot voice']},
+{id:'depresso',name:'Depresso',set:'Characters',from:'From the game Palworld by Pocketpair',hand:true,showcase:true,photos:[['depresso.png','normal'],['depresso_suit.png','suit and glasses']],about:'Model by RoaringKnight77. Showcase only, not up for download.',does:['Moving eyes','Suit and glasses','Chat subtitles','Freezes in powder snow']}];
 const INFO={
 varan:{folder:'Not_Varan',note:'He is a flat sprite that turns to face the way you are heading.',wheel:[
 ['Show what it really is','Switches between Varan and Not-Varan.'],
@@ -106,7 +108,7 @@ function seeModel(a){
  const m=MODELS[a.id];let gl=null;
  if(m&&window.THREE){try{gl=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){}}
  $('model').showModal();
- if(!gl){const list=m?[[a.id+'.png','thumbnail']]:a.id==='varan'?[['varan_form1.jpg','first form'],['varan_form2.jpg','second form']]:[['golden_front.jpg','front'],['golden_back.jpg','back'],['golden_right.jpg','right side'],['golden_left.jpg','left side'],['golden.jpg','behind the glass']];
+ if(!gl){const list=a.photos?a.photos:m?[[a.id+'.png','thumbnail']]:a.id==='varan'?[['varan_form1.jpg','first form'],['varan_form2.jpg','second form']]:[['golden_front.jpg','front'],['golden_back.jpg','back'],['golden_right.jpg','right side'],['golden_left.jpg','left side'],['golden.jpg','behind the glass']];
   for(const [src,label] of list){const i=document.createElement('img');i.className='view';i.style.cursor='auto';i.src=src;i.alt=a.name+', '+label;st.append(i)}
   $('vnote').textContent=a.id==='varan'?'He is 2D, so these are in-game screenshots of both forms.':m?'The 3D view could not load here, so this is the thumbnail.':'In-game screenshots. Scroll for front, back, both sides and behind the glass.';return}
  $('vnote').textContent='Drag or use arrow keys to spin. The plain body stands in for your own skin. Scroll down to see it in game with a skin on.';
@@ -145,7 +147,9 @@ for(const a of LIST){
  if(a.hand||a.label){const h=document.createElement('span');h.className='hand';h.textContent=a.label||'Hand made';art.querySelector('.from').before(h)}
  art.querySelector('.from').textContent=a.from;art.querySelector('.about').textContent=a.about;
  for(const d of a.does){const li=document.createElement('li');li.textContent=d;art.querySelector('ul').append(li)}
- const open=document.createElement('button');open.className='open';open.textContent='Install and wheel';open.onclick=()=>show(a);art.querySelector('.info').append(open);const see=document.createElement('button');see.className='open';see.textContent='See model';see.onclick=()=>seeModel(a);art.querySelector('.info').append(see);img.style.cursor='pointer';img.onclick=()=>show(a);
+ if(a.showcase){const look=document.createElement('button');look.className='open';look.textContent='See pictures';look.onclick=()=>seeModel(a);art.querySelector('.info').append(look);img.style.cursor='pointer';img.onclick=()=>seeModel(a)}else{
+ const open=document.createElement('button');open.className='open';open.textContent='Install and wheel';open.onclick=()=>show(a);art.querySelector('.info').append(open);const see=document.createElement('button');see.className='open';see.textContent='See model';see.onclick=()=>seeModel(a);art.querySelector('.info').append(see);img.style.cursor='pointer';img.onclick=()=>show(a);}
+ if(a.download){const get=document.createElement('a');get.className='open get';get.textContent='Download';get.href=a.download;get.setAttribute('download','');art.querySelector('.info').append(get)}
  grid.append(art);
 }
 const nav=document.getElementById('filters');
@@ -173,7 +177,7 @@ for(const s of ['All',...new Set(LIST.map(a=>a.set))]){
   catch(err){console.warn(err);state.textContent='That did not send. Try again later.'}
   setTimeout(()=>post.disabled=false,5000)};
  document.getElementById('tclose').onclick=()=>dlg.close();
- document.querySelectorAll('#grid article').forEach((art,i)=>{const b=document.createElement('button');b.className='open';b.textContent='Comments';b.onclick=()=>open(LIST[i]);art.querySelector('.info').append(b)});
+ document.querySelectorAll('#grid article').forEach((art,i)=>{if(LIST[i].showcase)return;const b=document.createElement('button');b.className='open';b.textContent='Comments';b.onclick=()=>open(LIST[i]);art.querySelector('.info').append(b)});
 })();
 
 // free commission queue, filled from queue.js and grouped by week (Monday to Sunday)
