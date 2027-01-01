@@ -142,7 +142,7 @@ for(const a of LIST){
  art.innerHTML='<img class="shot"><div class="info"><h2></h2><div class="tag"></div><p class="from"></p><p class="about"></p><ul></ul></div>';
  const img=art.querySelector('img');img.src=a.id+'.png';img.alt=a.name+' avatar thumbnail';
  art.querySelector('h2').textContent=a.name;art.querySelector('.tag').textContent=a.set;
- if(a.hand||a.label){const h=document.createElement('span');h.className='hand';h.textContent=a.label||'Hand made';art.querySelector('.from').before(h)}
+ if(a.hand||a.label){const h=document.createElement('span');h.className='hand';h.textContent=a.label||'Hand made model';art.querySelector('.from').before(h)}
  art.querySelector('.from').textContent=a.from;art.querySelector('.about').textContent=a.about;
  for(const d of a.does){const li=document.createElement('li');li.textContent=d;art.querySelector('ul').append(li)}
  if(a.showcase){const look=document.createElement('button');look.className='open';look.textContent='See pictures';look.onclick=()=>seeModel(a);art.querySelector('.info').append(look);img.style.cursor='pointer';img.onclick=()=>seeModel(a)}else{
