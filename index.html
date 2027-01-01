@@ -44,6 +44,7 @@ code{background:var(--bg);padding:1px 5px;overflow-wrap:anywhere}
 #queue ol li{padding:4px 0;overflow-wrap:anywhere}
 .view{width:100%;height:min(420px,60vh);display:block;object-fit:contain;touch-action:none;cursor:grab;margin-top:10px}
 a.get{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--hot);padding:6px 14px;margin-top:8px}
+p.note{font-style:italic;color:var(--dim)}
 </style></head><body>
 <canvas id="portal" aria-hidden="true"></canvas>
 <header><h1>The Roaring<br>Vault</h1>
@@ -63,7 +64,7 @@ a.get{display:block;text-align:center;text-decoration:none;color:var(--ink);back
 const LIST=[
 {id:'golden',download:'Golden_Freddy.zip',name:'Golden Freddy',set:'FNaF',from:"From the game Five Nights at Freddy's",hand:true,about:'Model by RoaringKnight77. Character by Scott Cawthon.',does:[]},
 {id:'jd',download:'JD_Yourself.zip',name:'JD Yourself',set:'Characters',from:'Based off the Roblox John Doe legend',hand:true,about:'Concept and model by RoaringKnight77, worn over your own skin.',does:['Pose','Color variants','Player highlight']},
-{id:'varan',download:'Not_Varan.zip',label:'Made by Cosbydaf & Toho',name:'Not-Varan',set:'NES Line',from:'Based off the NES Godzilla Creepypasta by Cosbydaf',about:'2D fan avatar made from the game art. Godzilla and Varan belong to Toho.',does:['Two forms','Roar','Robot voice']},
+{id:'varan',note:'"I made Varan against my own better judgement." - Claude',download:'Not_Varan.zip',label:'Made by Cosbydaf & Toho',name:'Not-Varan',set:'NES Line',from:'Based off the NES Godzilla Creepypasta by Cosbydaf',about:'2D fan avatar made from the game art. Godzilla and Varan belong to Toho.',does:['Two forms','Roar','Robot voice']},
 {id:'depresso',name:'Depresso',set:'Palworld',from:'From the game Palworld by Pocketpair',hand:true,showcase:true,photos:[['depresso.png','normal'],['depresso_suit.png','suit and glasses']],about:'Model and texture by RoaringKnight77. Showcase only, not up for download.',does:['Moving eyes','Suit and glasses','Chat subtitles','Freezes in powder snow']}];
 const INFO={
 varan:{folder:'Not_Varan',note:'He is a flat sprite that turns to face the way you are heading.',wheel:[
@@ -147,6 +148,7 @@ for(const a of LIST){
  for(const d of a.does){const li=document.createElement('li');li.textContent=d;art.querySelector('ul').append(li)}
  if(a.showcase){const look=document.createElement('button');look.className='open';look.textContent='See pictures';look.onclick=()=>seeModel(a);art.querySelector('.info').append(look);img.style.cursor='pointer';img.onclick=()=>seeModel(a)}else{
  const open=document.createElement('button');open.className='open';open.textContent='Install and wheel';open.onclick=()=>show(a);art.querySelector('.info').append(open);const see=document.createElement('button');see.className='open';see.textContent='See model';see.onclick=()=>seeModel(a);art.querySelector('.info').append(see);img.style.cursor='pointer';img.onclick=()=>show(a);}
+ if(a.note){const n=document.createElement('p');n.className='note';n.textContent=a.note;art.querySelector('.info').append(n)}
  if(a.download){const get=document.createElement('a');get.className='open get';get.textContent='Download';get.href=a.download;get.setAttribute('download','');art.querySelector('.info').append(get)}
  grid.append(art);
 }
