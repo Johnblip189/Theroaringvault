@@ -62,8 +62,8 @@ p.note{font-style:italic;color:var(--dim)}
 <script src="queue.js"></script>
 <script>
 const LIST=[
-{id:'golden',download:'Golden_Freddy.zip',name:'Golden Freddy',set:'FNaF',from:"From the game Five Nights at Freddy's",hand:true,about:'Model by RoaringKnight77. Character by Scott Cawthon.',does:[]},
-{id:'jd',download:'JD_Yourself.zip',name:'JD Yourself',set:'Characters',from:'Based off the Roblox John Doe legend',hand:true,about:'Concept and model by RoaringKnight77, worn over your own skin.',does:['Pose','Color variants','Player highlight']},
+{id:'golden',download:'Golden_Freddy.zip',name:'Golden Freddy',set:'FNaF',from:"From the game Five Nights at Freddy's",hand:true,about:'Model by RoaringKnight77. Character by Scott Cawthon.',does:['Chat subtitles','Teleport']},
+{id:'jd',download:'JD_Yourself.zip',name:'JD Yourself',set:'Characters',from:'Based off the Roblox John Doe legend',hand:true,about:'Concept and model by RoaringKnight77, worn over your own skin.',does:['Pose','Color variants','Player highlight','Spike wall']},
 {id:'varan',note:'"I made Varan against my own better judgement." - Claude',download:'Not_Varan.zip',label:'Made by Cosbydaf & Toho',name:'Not-Varan',set:'NES Line',from:'Based off the NES Godzilla Creepypasta by Cosbydaf',about:'2D fan avatar made from the game art. Godzilla and Varan belong to Toho.',does:['Two forms','Roar','Robot voice']},
 {id:'robinquill',name:'Robinquill',set:'Palworld',from:'From the game Palworld by Pocketpair',label:'Work in progress',showcase:true,photos:[['robinquill.png','work in progress']],about:'Model by RoaringKnight77. Still being built.',does:[]},
 {id:'depresso',name:'Depresso',set:'Palworld',from:'From the game Palworld by Pocketpair',hand:true,showcase:true,photos:[['depresso.png','normal'],['depresso_suit.png','suit and glasses']],about:'Model and texture by RoaringKnight77. Showcase only, not up for download.',does:['Moving eyes','Suit and glasses','Chat subtitles','Freezes in powder snow']}];
@@ -74,17 +74,19 @@ varan:{folder:'Not_Varan',note:'He is a flat sprite that turns to face the way y
 ['Flip','Turns the sprite around if it looks like he is walking backwards.'],
 ['Voice on/off','Reads your chat out loud, heard by players within 10 blocks.'],
 ['Sound','Cycles the Robot, Big guy and Tiny voices.']]},
-golden:{folder:'Golden_Bonnie',note:'His mouth also moves while you talk.',wheel:[
+golden:{folder:'Golden_Bonnie',note:'His mouth also moves while you talk, and your name and chat show over his head. He laughs when Depresso gets close.',wheel:[
 ['Laugh','Plays a laugh. On the Golden Freddy skin it is slow, deep and far away.'],
 ['Jumpscare','He shakes and screams.'],
 ['Power down','A music box winds down, then he powers back up. Golden Freddy does his own version and teleports out.'],
 ['Honk the nose','Boop. Honk.'],
 ['Skin swap','Cycles Fredbear, Golden, UCN and Movie.'],
-['Slump','Golden Freddy only. Sits him down slumped, and moving stands him back up.']]},
+['Slump','Golden Freddy only. Sits him down slumped, and moving stands him back up.'],
+['Teleport','Golden Freddy only. Just for show: he appears where you are looking, then flickers back.']]},
 jd:{folder:'JD_Yourself',note:'Wears over your own skin, and stands taller than a normal player.',wheel:[
 ['Pose','Strikes his pose. Press again to stop.'],
 ['Colour','Click or scroll through Teal, Violet, Crimson, Toxic, Gold and Ice.'],
-['Highlight players','Marks players on your screen only. Check your server rules before using it.']]}};
+['Highlight players','Marks players on your screen only. Check your server rules before using it.'],
+['Spike wall','Spikes burst out of the ground in front of you. Just for show, nothing gets hurt or blocked.']]}};
 const $=id=>document.getElementById(id),more=$('more');
 function show(a){
  const d=INFO[a.id];$('mt').textContent=a.name;
