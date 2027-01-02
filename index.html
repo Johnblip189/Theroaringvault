@@ -230,4 +230,18 @@ for(const s of ['All',...new Set(LIST.map(a=>a.set))]){
  if(still){draw(0);addEventListener('resize',()=>draw(0));return}
  (function frame(ms){if(!ms||ms-last>40){last=ms||0;draw(last)}requestAnimationFrame(frame)})();
 })();
-</script></body></html>
+</script><script>
+// reloads the page by itself when a new version of the site goes up
+(()=>{
+ const grab=async()=>(await Promise.all([location.pathname,'queue.js'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()})))).join('\0');
+ let first=null,waiting=false;
+ const busy=()=>document.querySelector('dialog[open]')||[...document.querySelectorAll('input,textarea')].some(e=>e.value.trim()&&e.type!=='hidden');
+ async function check(){
+  try{const now=await grab();if(first===null)first=now;else if(now!==first)waiting=true}catch(e){}
+  if(waiting&&!busy())location.reload();
+ }
+ check();setInterval(check,60000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+})();
+</script>
+</body></html>
